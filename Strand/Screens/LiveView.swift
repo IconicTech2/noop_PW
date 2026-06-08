@@ -1,5 +1,7 @@
 import SwiftUI
+#if os(macOS)
 import AppKit
+#endif
 import StrandDesign
 import WhoopProtocol
 
@@ -206,8 +208,10 @@ struct LiveView: View {
                     // had no way to share it). Copy → clipboard; Save… → a .txt file.
                     Button("Copy") { copyStrapLog() }
                         .buttonStyle(.plain).font(StrandFont.mono).foregroundStyle(StrandPalette.accent)
+                    #if os(macOS)
                     Button("Save…") { saveStrapLog() }
                         .buttonStyle(.plain).font(StrandFont.mono).foregroundStyle(StrandPalette.accent)
+                    #endif
                 }
                 ScrollViewReader { proxy in
                     ScrollView {
@@ -240,10 +244,15 @@ struct LiveView: View {
     }
 
     private func copyStrapLog() {
+        #if os(macOS)
         NSPasteboard.general.clearContents()
         NSPasteboard.general.setString(strapLogText(), forType: .string)
+        #else
+        UIPasteboard.general.string = strapLogText()
+        #endif
     }
 
+    #if os(macOS)
     private func saveStrapLog() {
         let panel = NSSavePanel()
         panel.nameFieldStringValue = "noop-strap-log.txt"
@@ -251,4 +260,5 @@ struct LiveView: View {
         guard panel.runModal() == .OK, let url = panel.url else { return }
         try? strapLogText().write(to: url, atomically: true, encoding: .utf8)
     }
+    #endif
 }

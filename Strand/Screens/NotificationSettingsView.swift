@@ -1,5 +1,7 @@
 import SwiftUI
+#if os(macOS)
 import AppKit
+#endif
 import StrandDesign
 
 /// Notifications — choose which Mac apps tap your wrist, and how.
@@ -151,6 +153,7 @@ struct NotificationSettingsView: View {
 
     private func appIcon(_ app: NotifApp) -> some View {
         Group {
+            #if os(macOS)
             if let icon = app.icon {
                 Image(nsImage: icon)
                     .resizable()
@@ -161,6 +164,12 @@ struct NotificationSettingsView: View {
                     .overlay(Image(systemName: app.fallbackSymbol)
                         .foregroundStyle(StrandPalette.textSecondary))
             }
+            #else
+            RoundedRectangle(cornerRadius: 8, style: .continuous)
+                .fill(StrandPalette.surfaceInset)
+                .overlay(Image(systemName: app.fallbackSymbol)
+                    .foregroundStyle(StrandPalette.textSecondary))
+            #endif
         }
         .frame(width: 34, height: 34)
         .accessibilityHidden(true)

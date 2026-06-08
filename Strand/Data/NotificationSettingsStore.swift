@@ -1,7 +1,9 @@
 import Foundation
 import Combine
 import SwiftUI
+#if os(macOS)
 import AppKit
+#endif
 
 // MARK: - Buzz pattern
 
@@ -64,7 +66,9 @@ struct NotifApp: Identifiable {
     let id: String          // resolved bundle id — also the persistence key
     let name: String
     let category: NotifCategory
+    #if os(macOS)
     let icon: NSImage?
+    #endif
     let fallbackSymbol: String
 }
 
@@ -159,7 +163,9 @@ final class NotificationSettingsStore: ObservableObject {
 
     /// Catalog of notification-capable apps (name, category, candidate bundle ids, fallback glyph).
     /// Only those actually installed are returned, each with its real macOS app icon.
+    /// Returns empty on iOS — iOS notification mirroring is not yet implemented.
     private static func discoverApps() -> [NotifApp] {
+        #if os(macOS)
         let catalog: [(name: String, category: NotifCategory, ids: [String], glyph: String)] = [
             ("Microsoft Outlook", .email,     ["com.microsoft.Outlook"],                              "envelope.fill"),
             ("Mail",              .email,     ["com.apple.mail"],                                     "envelope.fill"),
@@ -193,5 +199,8 @@ final class NotificationSettingsStore: ObservableObject {
                                 icon: icon, fallbackSymbol: entry.glyph))
         }
         return out
+        #else
+        return []
+        #endif
     }
 }

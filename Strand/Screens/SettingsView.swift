@@ -1,6 +1,8 @@
 import SwiftUI
-import AppKit
 import UniformTypeIdentifiers
+#if os(macOS)
+import AppKit
+#endif
 import StrandDesign
 import WhoopStore
 
@@ -261,6 +263,7 @@ struct SettingsView: View {
                     Text("\(live.puffinCaptureCount) frame\(live.puffinCaptureCount == 1 ? "" : "s") captured this session.")
                         .font(StrandFont.caption)
                         .foregroundStyle(StrandPalette.textSecondary)
+                    #if os(macOS)
                     HStack(spacing: 12) {
                         Button {
                             exportPuffinCaptures()
@@ -281,11 +284,13 @@ struct SettingsView: View {
                         .tint(StrandPalette.accent)
                         Spacer(minLength: 0)
                     }
+                    #endif
                 }
             }
         }
     }
 
+    #if os(macOS)
     /// Flush the in-flight capture, then copy it to a user-chosen location via a save panel.
     private func exportPuffinCaptures() {
         model.ble.flushPuffinCaptures()
@@ -312,6 +317,7 @@ struct SettingsView: View {
         guard let url = live.puffinCaptureURL else { return }
         NSWorkspace.shared.activateFileViewerSelecting([url])
     }
+    #endif
 
     private var backupCard: some View {
         SettingsSection(

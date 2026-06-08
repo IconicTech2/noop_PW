@@ -3,6 +3,7 @@ options:
   bundleIdPrefix: com.noopapp
   deploymentTarget:
     macOS: "13.0"
+    iOS: "16.0"
   createIntermediateGroups: true
   groupSortPosition: top
   # Base/development language. The in-source UI strings are authored in English (US);
@@ -79,6 +80,50 @@ targets:
       - package: StrandAnalytics
       - package: StrandImport
       - package: StrandDesign
+  NOOPiOS:
+    type: application
+    platform: iOS
+    deploymentTarget: "16.0"
+    sources:
+      - path: Strand
+        excludes:
+          - "Resources/Info.plist"
+          - "Resources/Strand.entitlements"
+          - "MenuBar"
+      - path: StrandiOS
+    info:
+      path: StrandiOS/Info.plist
+      properties:
+        CFBundleName: NOOP
+        CFBundleDisplayName: NOOP
+        CFBundleShortVersionString: "$(MARKETING_VERSION)"
+        CFBundleVersion: "1"
+        UILaunchScreen:
+          UIColorName: ""
+        UIBackgroundModes:
+          - bluetooth-central
+        NSBluetoothAlwaysUsageDescription: "NOOP connects directly to your WHOOP strap over Bluetooth to read heart rate, R-R intervals, battery, and sensor data locally on your iPhone. Nothing leaves your device."
+        LSApplicationCategoryType: public.app-category.healthcare-fitness
+    entitlements:
+      path: StrandiOS/NOOP.entitlements
+      properties:
+        com.apple.developer.healthkit: true
+        com.apple.developer.healthkit.background-delivery: true
+    settings:
+      base:
+        PRODUCT_BUNDLE_IDENTIFIER: com.noopapp.noop.ios
+        PRODUCT_NAME: NOOP
+        ASSETCATALOG_COMPILER_APPICON_NAME: NOOPiOSAppIcon
+        GENERATE_INFOPLIST_FILE: NO
+        ENABLE_HARDENED_RUNTIME: NO
+        SWIFT_EMIT_LOC_STRINGS: YES
+    dependencies:
+      - package: WhoopProtocol
+      - package: WhoopStore
+      - package: StrandAnalytics
+      - package: StrandImport
+      - package: StrandDesign
+
   StrandTests:
     type: bundle.unit-test
     platform: macOS

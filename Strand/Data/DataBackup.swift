@@ -1,6 +1,8 @@
 import Foundation
-import AppKit
 import UniformTypeIdentifiers
+#if os(macOS)
+import AppKit
+#endif
 import WhoopStore
 
 /// Full-database EXPORT / IMPORT for device migration.
@@ -33,6 +35,7 @@ enum DataBackup {
 
     // MARK: - Export
 
+    #if os(macOS)
     /// Checkpoint (if the store is reachable) and copy the live database to a user-chosen file.
     ///
     /// - Parameter checkpoint: invoked first to flush the WAL into the main file. Pass
@@ -94,6 +97,7 @@ enum DataBackup {
     /// open, so the swapped-in file only takes effect after a relaunch — the caller informs the user.
     @MainActor
     static func runImport() async -> BackupResult {
+
         let dbPath: String
         do { dbPath = try StorePaths.defaultDatabasePath() }
         catch { return .failure("Couldn't locate the NOOP database. \(error.localizedDescription)") }
@@ -142,6 +146,13 @@ enum DataBackup {
             return .failure("Import failed: \(error.localizedDescription)")
         }
     }
+
+    #else
+    @MainActor
+    static func runExport(checkpoint: @escaping () async -> Bool) async -> BackupResult { .cancelled }
+    @MainActor
+    static func runImport() async -> BackupResult { .cancelled }
+    #endif
 
     // MARK: - Helpers
 

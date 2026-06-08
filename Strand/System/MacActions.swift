@@ -1,7 +1,11 @@
 import Foundation
+#if os(macOS)
 import AppKit
+#else
+import UIKit
+#endif
 
-/// What a strap double-tap (or a wrist-off trigger) does on the Mac.
+/// What a strap double-tap (or a wrist-off trigger) does on the device.
 enum MacActionKind: String, Codable, CaseIterable, Identifiable {
     case none
     case lockScreen
@@ -30,6 +34,7 @@ enum MacActionKind: String, Codable, CaseIterable, Identifiable {
     }
 }
 
+#if os(macOS)
 /// Mac-side side effects. Sandbox-friendly: Shortcuts run via the URL scheme (Shortcuts.app does the
 /// privileged work), and screen lock uses login.framework's lock entry point.
 enum MacActions {
@@ -48,8 +53,7 @@ enum MacActions {
         return true
     }
 
-    /// Run a macOS Shortcut by name via the `shortcuts://` URL scheme. Anything the user can build in
-    /// Shortcuts (lock, mute, set Focus, open an app, automations) is reachable this way.
+    /// Run a macOS Shortcut by name via the `shortcuts://` URL scheme.
     static func runShortcut(_ name: String) {
         let trimmed = name.trimmingCharacters(in: .whitespacesAndNewlines)
         guard !trimmed.isEmpty,
@@ -58,3 +62,18 @@ enum MacActions {
         NSWorkspace.shared.open(url)
     }
 }
+#else
+/// iOS stubs — lockScreen is not possible on iOS; runShortcut foregrounds Shortcuts.app.
+enum MacActions {
+    @discardableResult
+    static func lockScreen() -> Bool { false }
+
+    static func runShortcut(_ name: String) {
+        let trimmed = name.trimmingCharacters(in: .whitespacesAndNewlines)
+        guard !trimmed.isEmpty,
+              let encoded = trimmed.addingPercentEncoding(withAllowedCharacters: .urlQueryAllowed),
+              let url = URL(string: "shortcuts://run-shortcut?name=\(encoded)") else { return }
+        UIApplication.shared.open(url)
+    }
+}
+#endif
