@@ -35,6 +35,8 @@ struct SleepView: View {
     /// The repo signature the cached `model` was built from. Cheap to compute every render;
     /// when it differs from the current inputs we rebuild the model.
     @State private var modelKey: SleepInputKey?
+    /// Apple Health daily rows with sleep stage data — fallback when no WHOOP/computed sessions exist.
+    @State private var appleSleepDays: [DailyMetric] = []
 
     var body: some View {
         // Resolve the memoized model for THIS render. `dataKey` is O(1)-ish (counts + last-row
@@ -69,6 +71,10 @@ struct SleepView: View {
                     modelKey = key
                     model = resolved
                 }
+            }
+            .task {
+                let rows = await repo.appleSleepDailyRows()
+                appleSleepDays = rows.filter { ($0.totalSleepMin ?? 0) > 0 }
             }
         }
     }
@@ -359,7 +365,8 @@ struct SleepView: View {
             firstDay: repo.days.first?.day,
             lastDay: repo.days.last?.day,
             lastDayUpdated: repo.days.last,
-            lastSleep: repo.sleeps.last)
+            lastSleep: repo.sleeps.last,
+            appleSleepCount: appleSleepDays.count)
     }
 
     /// Build every expensive derivation exactly once. Called only when `dataKey` changes,
@@ -386,12 +393,43 @@ struct SleepView: View {
 
     // MARK: - Derived model
 
-    /// The most recent imported sleep, decoded into stage durations.
+    /// The most recent sleep with stage data. Prefers WHOOP-imported / computed sessions;
+    /// falls back to Apple Health daily metrics when no session exists (e.g. only Apple
+    /// Health was imported and no WHOOP CSV or overnight BLE data is available yet).
     private var latestNight: Night? {
-        guard let s = repo.sleeps.last,
-              let stages = decodeStages(s.stagesJSON),
-              stages.total > 0 else { return nil }
-        return Night(session: s, stages: stages)
+        // WHOOP / IntelligenceEngine sessions (have real stage intervals)
+        if let s = repo.sleeps.last,
+           let stages = decodeStages(s.stagesJSON),
+           stages.total > 0 {
+            return Night(session: s, stages: stages)
+        }
+        // Apple Health fallback — synthesise a session from the DailyMetric stage columns
+        return appleSleepDays.last.flatMap { syntheticNight(from: $0) }
+    }
+
+    /// Build a synthetic Night from an Apple Health DailyMetric row that has sleep data.
+    private func syntheticNight(from d: DailyMetric) -> Night? {
+        let totalSleep = d.totalSleepMin ?? 0
+        guard totalSleep > 0 else { return nil }
+        let deep   = d.deepMin  ?? 0
+        let rem    = d.remMin   ?? 0
+        let light  = d.lightMin ?? max(0, totalSleep - deep - rem)
+        let awake  = max(5.0, totalSleep * 0.05)   // approximate ~5% awake if unknown
+        let stages = Stages(awake: awake, light: light, deep: deep, rem: rem)
+        guard stages.total > 0 else { return nil }
+        let json = "{\"light\":\(light),\"deep\":\(deep),\"rem\":\(rem),\"awake\":\(awake)}"
+        // Approximate timestamps: wake up at 7 AM on the day key, onset = wake − totalSleep
+        guard let dayDate = SleepView.dayParser.date(from: d.day) else { return nil }
+        let wake  = dayDate.addingTimeInterval(7 * 3600)
+        let onset = wake.addingTimeInterval(-stages.total * 60)
+        let session = CachedSleepSession(
+            startTs: Int(onset.timeIntervalSince1970),
+            endTs:   Int(wake.timeIntervalSince1970),
+            efficiency: d.efficiency,
+            restingHr:  d.restingHr,
+            avgHrv:     d.avgHrv,
+            stagesJSON: json)
+        return Night(session: session, stages: stages)
     }
 
     /// Mean total sleep duration (minutes) across nights with data — the "typical".
@@ -526,7 +564,7 @@ struct SleepView: View {
     @ViewBuilder
     private var emptyState: some View {
         if repo.loaded {
-            ComingSoon(what: "No nights here yet. Import your WHOOP export in Data Sources to see every night, your sleep stages and trends straight away. Or open Intelligence to see last night computed from the strap after you wear it to bed.")
+            ComingSoon(what: "No sleep data yet. Wear the WHOOP strap overnight with NOOP connected and it will score your sleep automatically. You can also import your WHOOP export in Data Sources for full history. Apple Health sleep stages (if tracked by your Apple Watch) load automatically once imported.")
         } else {
             ComingSoon(what: "Loading your sleep history…")
         }
@@ -653,6 +691,9 @@ private struct SleepInputKey: Equatable {
     let lastDayUpdated: DailyMetric?
     /// Newest sleep session (Equatable) — catches a re-import of the latest night.
     let lastSleep: CachedSleepSession?
+    /// Number of Apple Health daily rows with sleep data — triggers a model rebuild when the
+    /// apple fallback loads asynchronously after the initial render.
+    let appleSleepCount: Int
 }
 
 /// Memoized result of every expensive SleepView derivation. Built once per data change in

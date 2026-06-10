@@ -200,7 +200,30 @@ final class NotificationSettingsStore: ObservableObject {
         }
         return out
         #else
-        return []
+        // iOS: return a static catalog. Actual notification interception is not possible
+        // without a Notification Service Extension; this list drives the "which apps to buzz for"
+        // preferences that a future Shortcuts/Focus integration will consume.
+        let catalog: [(name: String, category: NotifCategory, glyph: String)] = [
+            ("Mail",             .email,     "envelope.fill"),
+            ("WhatsApp",         .messaging, "message.fill"),
+            ("Messages",         .messaging, "message.fill"),
+            ("Instagram",        .messaging, "camera.fill"),
+            ("Telegram",         .messaging, "paperplane.fill"),
+            ("Discord",          .messaging, "bubble.left.fill"),
+            ("Signal",           .messaging, "lock.fill"),
+            ("Slack",            .messaging, "number"),
+            ("FaceTime",         .meetings,  "video.fill"),
+            ("Phone",            .meetings,  "phone.fill"),
+            ("Zoom",             .meetings,  "video.circle.fill"),
+            ("Calendar",         .calendar,  "calendar"),
+            ("Reminders",        .calendar,  "checklist"),
+        ]
+        return catalog.map { entry in
+            NotifApp(id: "com.apple.\(entry.name.lowercased().replacingOccurrences(of: " ", with: ""))",
+                     name: entry.name,
+                     category: entry.category,
+                     fallbackSymbol: entry.glyph)
+        }
         #endif
     }
 }

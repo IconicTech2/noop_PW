@@ -52,6 +52,9 @@
         }
       }
     },
+    "/ %@" : {
+
+    },
     "/ %lld" : {
       "localizations" : {
         "de" : {
@@ -372,6 +375,9 @@
         }
       }
     },
+    "%lld bpm avg" : {
+
+    },
     "%lld breaths" : {
       "localizations" : {
         "de" : {
@@ -468,6 +474,9 @@
         }
       }
     },
+    "%lld%%" : {
+
+    },
     "•" : {
       "localizations" : {
         "de" : {
@@ -499,6 +508,18 @@
           }
         }
       }
+    },
+    "1 year" : {
+
+    },
+    "30 days" : {
+
+    },
+    "90 days" : {
+
+    },
+    "180 days" : {
+
     },
     "A private window into your recovery, sleep and strain — read straight from your strap, kept only on this Mac." : {
       "localizations" : {
@@ -547,6 +568,12 @@
           }
         }
       }
+    },
+    "Actions" : {
+
+    },
+    "Active Calorie Goal" : {
+
     },
     "Active energy" : {
       "localizations" : {
@@ -611,6 +638,9 @@
           }
         }
       }
+    },
+    "ACTIVITY TYPE" : {
+
     },
     "Acute (7-day) vs chronic (28-day) training load. 0.8–1.3 is the sweet spot." : {
       "localizations" : {
@@ -708,6 +738,9 @@
         }
       }
     },
+    "All time" : {
+
+    },
     "ALL YOUR DATA · NONE OF THE CLOUD" : {
       "localizations" : {
         "de" : {
@@ -739,6 +772,12 @@
           }
         }
       }
+    },
+    "Allow Notifications" : {
+
+    },
+    "Allow notifications so BOOP can wake you for alarms and send health nudges." : {
+
     },
     "Any amount helps. Thank you — genuinely." : {
       "localizations" : {
@@ -772,6 +811,9 @@
         }
       }
     },
+    "App Buzz Preferences" : {
+
+    },
     "Apple" : {
       "localizations" : {
         "de" : {
@@ -803,6 +845,15 @@
           }
         }
       }
+    },
+    "Apple Health is not available on this device." : {
+
+    },
+    "Apply" : {
+
+    },
+    "Arms the strap alarm and schedules an iPhone backup notification at your target wake time." : {
+
     },
     "Ask about your recovery, strain, sleep and workouts — grounded in your own numbers." : {
       "localizations" : {
@@ -915,6 +966,9 @@
           }
         }
       }
+    },
+    "Authorise & Import" : {
+
     },
     "Auto" : {
       "localizations" : {
@@ -1060,6 +1114,9 @@
         }
       }
     },
+    "Battery" : {
+
+    },
     "Battery %lld%%" : {
       "localizations" : {
         "de" : {
@@ -1203,6 +1260,9 @@
           }
         }
       }
+    },
+    "BOOP" : {
+
     },
     "bpm" : {
       "localizations" : {
@@ -1412,6 +1472,9 @@
         }
       }
     },
+    "Cancel" : {
+
+    },
     "Cardiac" : {
       "localizations" : {
         "de" : {
@@ -1443,6 +1506,9 @@
           }
         }
       }
+    },
+    "Charging" : {
+
     },
     "Choose export…" : {
       "localizations" : {
@@ -1732,6 +1798,9 @@
         }
       }
     },
+    "Configure which apps buzz your strap. Use the Shortcuts app to trigger BOOP when these apps notify you." : {
+
+    },
     "Connect a provider" : {
       "localizations" : {
         "de" : {
@@ -1812,6 +1881,12 @@
         }
       }
     },
+    "Connect your WHOOP strap and wait a few seconds for R-R intervals to stream in." : {
+
+    },
+    "Connect your WHOOP strap for live heart rate during the workout." : {
+
+    },
     "Connected" : {
       "localizations" : {
         "de" : {
@@ -1843,6 +1918,9 @@
           }
         }
       }
+    },
+    "Connection" : {
+
     },
     "Consistency" : {
       "localizations" : {
@@ -2116,6 +2194,9 @@
         }
       }
     },
+    "Device" : {
+
+    },
     "Disconnect" : {
       "localizations" : {
         "de" : {
@@ -2163,6 +2244,15 @@
           }
         }
       }
+    },
+    "Done" : {
+
+    },
+    "Edit" : {
+
+    },
+    "Edit Goals" : {
+
     },
     "Effect size" : {
       "localizations" : {
@@ -2227,6 +2317,9 @@
           }
         }
       }
+    },
+    "Enable smart alarm" : {
+
     },
     "Enable wrist alerts" : {
       "localizations" : {
@@ -2612,6 +2705,9 @@
         }
       }
     },
+    "Goals" : {
+
+    },
     "Got it" : {
       "localizations" : {
         "de" : {
@@ -2820,6 +2916,9 @@
         }
       }
     },
+    "Home" : {
+
+    },
     "Hours asleep" : {
       "localizations" : {
         "de" : {
@@ -2931,6 +3030,15 @@
           }
         }
       }
+    },
+    "Import Health Data" : {
+
+    },
+    "IMPORT RANGE" : {
+
+    },
+    "Import your health data directly from Apple Health — steps, calories, heart rate, HRV, sleep, SpO₂, weight, respiratory rate, and VO₂ max. Data stays on device." : {
+
     },
     "Import your history first. A WHOOP export in Data Sources fills every metric you can explore here in about a minute." : {
       "localizations" : {
@@ -3092,6 +3200,12 @@
         }
       }
     },
+    "iPhone Notifications" : {
+
+    },
+    "kcal" : {
+
+    },
     "Key Metrics" : {
       "localizations" : {
         "de" : {
@@ -3107,6 +3221,9 @@
           }
         }
       }
+    },
+    "kg" : {
+
     },
     "Last night" : {
       "localizations" : {
@@ -3716,6 +3833,9 @@
         }
       }
     },
+    "More" : {
+
+    },
     "Most Active" : {
       "localizations" : {
         "de" : {
@@ -3812,6 +3932,9 @@
         }
       }
     },
+    "No activity yet" : {
+
+    },
     "No biometrics yet. Import your WHOOP export (and Apple Health if you have it) in Data Sources to fill this in." : {
       "localizations" : {
         "de" : {
@@ -3877,6 +4000,7 @@
       }
     },
     "No nights here yet. Import your WHOOP export in Data Sources to see every night, your sleep stages and trends straight away. Or open Intelligence to see last night computed from the strap after you wear it to bed." : {
+      "extractionState" : "stale",
       "localizations" : {
         "de" : {
           "stringUnit" : {
@@ -3907,6 +4031,9 @@
           }
         }
       }
+    },
+    "No sleep data yet. Wear the WHOOP strap overnight with NOOP connected and it will score your sleep automatically. You can also import your WHOOP export in Data Sources for full history. Apple Health sleep stages (if tracked by your Apple Watch) load automatically once imported." : {
+
     },
     "No stress history yet. Import your WHOOP export in Data Sources to see it." : {
       "localizations" : {
@@ -4132,6 +4259,9 @@
         }
       }
     },
+    "Not charging" : {
+
+    },
     "Not enough data for this window." : {
       "localizations" : {
         "de" : {
@@ -4276,6 +4406,9 @@
         }
       }
     },
+    "Notifications blocked. Enable them in Settings → BOOP to receive alarms." : {
+
+    },
     "of 3 · %@" : {
       "localizations" : {
         "de" : {
@@ -4371,6 +4504,12 @@
           }
         }
       }
+    },
+    "On Charging Puck" : {
+
+    },
+    "Open Settings" : {
+
     },
     "Open-source BLE reverse-engineering work. Thank you." : {
       "localizations" : {
@@ -4602,6 +4741,9 @@
         }
       }
     },
+    "Permission granted — BOOP can send you alarm and health alerts." : {
+
+    },
     "Points" : {
       "localizations" : {
         "de" : {
@@ -4665,6 +4807,9 @@
           }
         }
       }
+    },
+    "Puck battery level is not separately reported by the WHOOP firmware — only strap charging state is available." : {
+
     },
     "Question" : {
       "localizations" : {
@@ -4745,6 +4890,9 @@
           }
         }
       }
+    },
+    "Re-import from Health" : {
+
     },
     "Re-scan" : {
       "localizations" : {
@@ -5242,6 +5390,9 @@
         }
       }
     },
+    "Save" : {
+
+    },
     "Save key" : {
       "localizations" : {
         "de" : {
@@ -5642,6 +5793,9 @@
         }
       }
     },
+    "Smart Alarm" : {
+
+    },
     "Source Apple Health" : {
       "localizations" : {
         "de" : {
@@ -5722,6 +5876,12 @@
         }
       }
     },
+    "Start %@" : {
+
+    },
+    "Start Activity" : {
+
+    },
     "Start session" : {
       "localizations" : {
         "de" : {
@@ -5754,6 +5914,9 @@
         }
       }
     },
+    "Step Goal" : {
+
+    },
     "Steps" : {
       "localizations" : {
         "de" : {
@@ -5769,6 +5932,12 @@
           }
         }
       }
+    },
+    "Steps and active calories come from your iPhone or Apple Watch via Apple Health — the WHOOP strap does not have a step counter. Import Apple Health data in More → Apple Health to populate these." : {
+
+    },
+    "Stop & Save" : {
+
     },
     "Stop session" : {
       "localizations" : {
@@ -5801,6 +5970,9 @@
           }
         }
       }
+    },
+    "Strap Battery" : {
+
     },
     "Strap bonded" : {
       "localizations" : {
@@ -6075,6 +6247,9 @@
         }
       }
     },
+    "Test Buzz" : {
+
+    },
     "The thread of you over time." : {
       "localizations" : {
         "de" : {
@@ -6202,6 +6377,9 @@
           }
         }
       }
+    },
+    "To buzz your strap when specific apps notify you, create an iPhone Shortcut that calls BOOP via the Shortcuts app." : {
+
     },
     "Today" : {
       "localizations" : {
@@ -6507,6 +6685,9 @@
         }
       }
     },
+    "Wake time" : {
+
+    },
     "Wake up to this many minutes early if the Mac stays awake & connected and a light phase is detected." : {
       "localizations" : {
         "de" : {
@@ -6555,6 +6736,9 @@
         }
       }
     },
+    "WEIGHT" : {
+
+    },
     "What correlates" : {
       "localizations" : {
         "de" : {
@@ -6570,6 +6754,9 @@
           }
         }
       }
+    },
+    "WHAT IT MEANS" : {
+
     },
     "What moves your %@" : {
       "localizations" : {
@@ -6778,6 +6965,12 @@
           }
         }
       }
+    },
+    "Workouts will appear here once recorded or imported." : {
+
+    },
+    "Wrist alerts enabled" : {
+
     },
     "Wrist delivery isn't live yet — it needs a small on-device watcher (coming in an update) to read macOS notifications. Everything stays on this Mac. Your choices are saved now and will apply automatically once delivery ships." : {
       "localizations" : {

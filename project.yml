@@ -94,15 +94,16 @@ targets:
     info:
       path: StrandiOS/Info.plist
       properties:
-        CFBundleName: NOOP
-        CFBundleDisplayName: NOOP
+        CFBundleName: BOOP
+        CFBundleDisplayName: BOOP
         CFBundleShortVersionString: "$(MARKETING_VERSION)"
         CFBundleVersion: "1"
         UILaunchScreen:
           UIColorName: ""
         UIBackgroundModes:
           - bluetooth-central
-        NSBluetoothAlwaysUsageDescription: "NOOP connects directly to your WHOOP strap over Bluetooth to read heart rate, R-R intervals, battery, and sensor data locally on your iPhone. Nothing leaves your device."
+        NSBluetoothAlwaysUsageDescription: "BOOP connects directly to your WHOOP strap over Bluetooth to read heart rate, R-R intervals, battery, and sensor data locally on your iPhone. Nothing leaves your device."
+        NSHealthShareUsageDescription: "BOOP reads your health data — steps, calories, heart rate, HRV, sleep, SpO₂, weight, and more — to populate your dashboard. Everything stays on your device."
         LSApplicationCategoryType: public.app-category.healthcare-fitness
     entitlements:
       path: StrandiOS/NOOP.entitlements
@@ -123,6 +124,7 @@ targets:
       - package: StrandAnalytics
       - package: StrandImport
       - package: StrandDesign
+      - sdk: HealthKit.framework
 
   StrandTests:
     type: bundle.unit-test

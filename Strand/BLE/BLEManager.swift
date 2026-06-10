@@ -334,12 +334,24 @@ public final class BLEManager: NSObject, ObservableObject {
             }
             seq = seq &+ 1
             let frame = puffinCommandFrame(cmd: command.rawValue, seq: seq, payload: payload)
+            #if os(iOS)
+            guard writeType == .withResponse || p.canSendWriteWithoutResponse else {
+                log("→ \(command.label) deferred — canSendWriteWithoutResponse=false")
+                return
+            }
+            #endif
             p.writeValue(Data(frame), for: ch, type: writeType)
             log("→ \(command.label) payload=\(hex(payload)) (puffin)")
             return
         }
         seq = seq &+ 1
         let frame = command.frame(seq: seq, payload: payload)
+        #if os(iOS)
+        guard writeType == .withResponse || p.canSendWriteWithoutResponse else {
+            log("→ \(command.label) deferred — canSendWriteWithoutResponse=false")
+            return
+        }
+        #endif
         p.writeValue(Data(frame), for: ch, type: writeType)
         log("→ \(command.label) payload=\(hex(payload))")
     }
@@ -737,7 +749,7 @@ public final class BLEManager: NSObject, ObservableObject {
         }
         // R-R: the standard profile is the RELIABLE source (the custom REALTIME_DATA stream
         // usually reports rr_count=0), so always surface intervals when present.
-        if !m.rr.isEmpty { state.rr = m.rr }
+        if !m.rr.isEmpty { state.appendRR(m.rr) }
         // HR: the standard 0x2A37 profile is the RELIABLE source (BLE-standard, ~1Hz). Let it
         // drive the value whenever it's physiologically plausible; reject 0/garbage (off-wrist).
         // AppModel medians these into a stable display value.

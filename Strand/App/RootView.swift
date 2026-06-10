@@ -83,9 +83,12 @@ struct RootView: View {
     // status pill is isolated into SidebarStatus so HR/frame ticks don't re-render the whole
     // NavigationSplitView shell + sidebar list.
     @EnvironmentObject var repo: Repository
+    #if os(macOS)
     @State private var selection: NavItem? = .today
+    #endif
 
     var body: some View {
+        #if os(macOS)
         NavigationSplitView {
             VStack(spacing: 0) {
                 List(NavItem.allCases, selection: $selection) { item in
@@ -106,8 +109,12 @@ struct RootView: View {
                 .background(StrandPalette.surfaceBase.ignoresSafeArea())
         }
         .task { await repo.refresh() }
+        #else
+        iOSTabView()
+        #endif
     }
 
+    #if os(macOS)
     private var brand: some View {
         HStack(spacing: 8) {
             Text("NOOP")
@@ -142,8 +149,10 @@ struct RootView: View {
         case .support: SupportView()
         }
     }
+    #endif
 }
 
+#if os(macOS)
 /// Isolated live-status pill — owns the LiveState observation so the rest of RootView (sidebar
 /// list + detail) does not re-render on the ~1 Hz HR / frame stream.
 private struct SidebarStatus: View {
@@ -177,3 +186,4 @@ private struct SidebarStatus: View {
         live.bonded ? "WHOOP · Bonded" : live.connected ? "Connecting…" : "Disconnected"
     }
 }
+#endif

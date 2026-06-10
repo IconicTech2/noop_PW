@@ -39,12 +39,23 @@ public final class FrameRouter {
             // The realtime stream usually reports rr_count=0; only update R-R when this frame
             // actually carries intervals, so we don't wipe R-R sourced from the 0x2A37 profile.
             if let rr = parsed.parsed["rr_intervals"]?.intArrayValue, !rr.isEmpty {
-                state.rr = rr
+                state.appendRR(rr)
             }
 
         case "COMMAND_RESPONSE":
             if let pct = parsed.parsed["battery_pct"]?.doubleValue {
                 state.setBattery(pct)
+            }
+            if let ch = parsed.parsed["battery_charging"]?.intValue {
+                state.isCharging = ch != 0
+            }
+
+        case "BATTERY_LEVEL":
+            if let pct = parsed.parsed["battery_pct"]?.doubleValue {
+                state.setBattery(pct)
+            }
+            if let ch = parsed.parsed["battery_charging"]?.intValue {
+                state.isCharging = ch != 0
             }
 
         case "EVENT":

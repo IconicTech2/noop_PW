@@ -41,6 +41,7 @@ final class Repository: ObservableObject {
         let f = DateFormatter(); f.dateFormat = "yyyy-MM-dd"; f.locale = Locale(identifier: "en_US_POSIX"); return f
     }()
     static func localDayKey(_ date: Date) -> String { dayKeyFormatter.string(from: date) }
+    static func date(fromDayKey key: String) -> Date? { dayKeyFormatter.date(from: key) }
 
     private func ensureStore() async -> WhoopStore? {
         if let store { return store }
@@ -163,6 +164,23 @@ final class Repository: ObservableObject {
             deviceId: "apple-health",
             from: Self.dayString(now.addingTimeInterval(-Double(days) * 86_400)),
             to: Self.dayString(now.addingTimeInterval(86_400)))) ?? []
+    }
+
+    /// Apple Health daily metrics with sleep stage data (deep/rem/light/totalSleep).
+    /// Used as a fallback in SleepView when no WHOOP-imported or computed sleep sessions exist.
+    func appleSleepDailyRows(days: Int = 4000) async -> [DailyMetric] {
+        guard let store = await ensureStore() else { return [] }
+        let now = Date()
+        return (try? await store.dailyMetrics(
+            deviceId: "apple-health",
+            from: Self.dayString(now.addingTimeInterval(-Double(days) * 86_400)),
+            to: Self.dayString(now.addingTimeInterval(86_400)))) ?? []
+    }
+
+    /// Save a manually-recorded workout under the "noop-recorded" source.
+    func saveWorkout(_ workout: WorkoutRow) async {
+        guard let store = await ensureStore() else { return }
+        _ = try? await store.upsertWorkouts([workout], deviceId: "my-whoop")
     }
 
     /// Shared formatter — created once. Hot read path (called per series window / refresh);

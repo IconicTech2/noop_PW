@@ -193,13 +193,21 @@ final class AppModel: ObservableObject {
     /// `loops` sets the length. Used by the in-app test button and (later) notification alerts.
     /// Requires a bonded connection — no-op otherwise (the command characteristic is gated on bond).
     func buzz(loops: UInt8 = 2) {
+        #if os(iOS)
+        ble.send(.runHapticsPattern, payload: [2, loops, 0, 0, 0], writeType: .withResponse)
+        #else
         ble.send(.runHapticsPattern, payload: [2, loops, 0, 0, 0])
+        #endif
     }
 
     /// Fire a specific preset haptic pattern (patternId 0–6 on Harvard; loops sets length).
     /// Used by the notification-pattern picker and coaching features.
     func buzz(pattern: UInt8, loops: UInt8 = 1) {
+        #if os(iOS)
+        ble.send(.runHapticsPattern, payload: [pattern, loops, 0, 0, 0], writeType: .withResponse)
+        #else
         ble.send(.runHapticsPattern, payload: [pattern, loops, 0, 0, 0])
+        #endif
     }
 
     /// Arm (or clear) the strap's firmware alarm from the smart-alarm settings. The firmware alarm
@@ -220,6 +228,9 @@ final class AppModel: ObservableObject {
         let now = Date()
         guard now.timeIntervalSince(lastDoubleTapAt) > 1.2 else { return }   // debounce repeats
         lastDoubleTapAt = now
+        #if os(iOS)
+        UIImpactFeedbackGenerator(style: .medium).impactOccurred()
+        #endif
         live.append(log: "Double-tap → \(behavior.doubleTapAction.label)")
         runMacAction(behavior.doubleTapAction, shortcut: behavior.doubleTapShortcut)
     }

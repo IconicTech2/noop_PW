@@ -9,8 +9,12 @@ public final class LiveState: ObservableObject {
     @Published public var connected: Bool = false
     @Published public var bonded: Bool = false
     @Published public var heartRate: Int? = nil
+    /// Rolling buffer of the most-recent R-R intervals (up to 120 ≈ ~2 min at 60bpm).
+    /// Accumulated across notifications rather than replaced, so stress computation
+    /// always has enough intervals to produce a meaningful RMSSD.
     @Published public var rr: [Int] = []
     @Published public var batteryPct: Double? = nil
+    @Published public var isCharging: Bool? = nil
     @Published public var lastFrameType: String? = nil
     @Published public var lastEvent: String? = nil
     /// Wrist-wear state from WRIST_ON/WRIST_OFF events. Defaults true so wear-gated features work
@@ -56,6 +60,14 @@ public final class LiveState: ObservableObject {
     public func setBattery(_ pct: Double) {
         batteryPct = pct
         onBatteryUpdate?(pct)
+    }
+
+    /// Append fresh R-R intervals to the rolling buffer, capping at 120 entries so old
+    /// intervals age out (≈2 min of history at 60 bpm). Replaces the old per-notification
+    /// overwrite so `computeStress` always has enough intervals for a valid RMSSD.
+    public func appendRR(_ intervals: [Int]) {
+        rr.append(contentsOf: intervals)
+        if rr.count > 120 { rr.removeFirst(rr.count - 120) }
     }
 
     public func append(log line: String) {
